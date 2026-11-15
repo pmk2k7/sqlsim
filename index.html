@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SQL Command Visual Simulation & Interactive Playground</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header Controls -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>SQL Sim<span>ulator</span></h1>
+          <span class="subtext">Visual Database Command Engine</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Quick Preset Dropdown -->
+        <button class="btn-secondary" id="tutorialBtn" title="Interactive step-by-step tutorials">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span class="btn-label">Tutorial Steps</span>
+        </button>
+
+        <button class="btn-secondary" id="soundToggleBtn" title="Toggle Sound FX">
+          <svg class="icon-sound-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span class="btn-label" id="soundStatusText">Sound ON</span>
+        </button>
+
+        <button class="btn-secondary" id="themeToggleBtn" title="Toggle Wireframe Sketch / Modern Glass Theme">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <span class="btn-label" id="themeName">Wireframe Match</span>
+        </button>
+
+        <button class="btn-secondary" id="resetDbBtn" title="Reset all databases to default">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span class="btn-label">Reset</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Frame (Matches the Canvas in Sketch) -->
+    <main class="sim-viewport-wrapper">
+      <div class="sim-canvas-panel" id="canvasPanel">
+        
+        <!-- Canvas Top Bar (Breadcrumbs & Dynamic Status) -->
+        <div class="canvas-top-bar">
+          <div class="canvas-location" id="canvasLocation">
+            <span class="location-label databases-title">Databases</span>
+          </div>
+
+          <div class="canvas-view-controls">
+            <button class="nav-chip" id="btnNavDatabases" title="Jump to Databases View">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <span>All Databases</span>
+            </button>
+            <button class="nav-chip" id="btnNavTables" style="display: none;" title="Jump to Tables in active DB">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+              <span>Tables (<b id="activeDbNameBadge">none</b>)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Simulation Stage: dynamic content renders here with animations -->
+        <div class="sim-stage" id="simStage">
+          <!-- Views dynamically rendered:
+               1. 'databases-view': Maroon boxes grid (Pic 2 / Pic 4)
+               2. 'tables-view': Orange rounded boxes grid (Pic 3)
+               3. 'table-data-view': Left tables + Right glassy table grid with green text and orange highlight lasso (Pic 4)
+          -->
+        </div>
+
+        <!-- Notification Toast (Replaces terminal log with clean, immediate feedback) -->
+        <div class="status-toast" id="statusToast" style="display: none;">
+          <span class="toast-icon" id="toastIcon">✔</span>
+          <span class="toast-text" id="toastText">Query executed successfully.</span>
+        </div>
+
+        <!-- Floating Activity Banner / Simulation Explainer Overlay -->
+        <div class="explainer-banner" id="explainerBanner">
+          <div class="explainer-icon">💡</div>
+          <div class="explainer-content">
+            <strong id="explainerTitle">Welcome to SQL Interactive Simulation</strong>
+            <p id="explainerDesc">Type SQL commands below or tap on any database/table card above to simulate actions in real-time!</p>
+          </div>
+          <button class="banner-close" id="explainerClose" aria-label="Close explainer">&times;</button>
+        </div>
+      </div>
+
+      <!-- SQL Command Input Bar (Identical shape and placement to Sketches) -->
+      <section class="command-section">
+        <div class="command-bar-container">
+          <div class="command-input-pill">
+            <div class="sql-badge" title="SQL Command Input">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            </div>
+            <input 
+              type="text" 
+              id="sqlInput" 
+              class="sql-input-field" 
+              placeholder="Enter SQL command here" 
+              autocomplete="off" 
+              autocapitalize="off"
+              spellcheck="false"
+              autofocus
+            />
+            <button id="runBtn" class="run-arrow-btn" title="Execute SQL Command (Enter)">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Outlined arrow matching the hand-drawn sketched arrow inside rectangle -->
+                <path d="M5 12h14"></path>
+                <path d="M12 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Autocomplete Suggestions List -->
+        <div class="autocomplete-panel" id="autocompletePanel" style="display: none;"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Tutorial Step-by-Step Modal Overlay -->
+  <div class="modal-overlay" id="tutorialModal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Interactive Guided Tour: Learn SQL Visually</h3>
+        <button class="modal-close" id="modalCloseBtn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="tutorial-steps-list" id="tutorialStepsList">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
