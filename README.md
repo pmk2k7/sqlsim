@@ -2,7 +2,6 @@
 
 An interactive, animated SQL command simulation web application designed specifically based on wireframe sketches. It visualizes how SQL commands operate under the hood inside a relational database management system, supporting all standard SQL & Oracle datatypes (`VARCHAR2`, `NUMBER`, `INT`, `DECIMAL`, etc.), primary key constraints, `ALTER TABLE` operations, and full responsiveness across mobile, tablet, and PC.
 
-<img src="/image.png"></img>
 
 ---
 
