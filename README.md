@@ -1,6 +1,8 @@
-# SQL Command Visual Simulation Web App 🚀
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/2fcd1a3f-b420-4e3b-9f91-798b89d45091" /># SQL Command Visual Simulation Web App 🚀
 
 An interactive, animated SQL command simulation web application designed specifically based on wireframe sketches. It visualizes how SQL commands operate under the hood inside a relational database management system, supporting all standard SQL & Oracle datatypes (`VARCHAR2`, `NUMBER`, `INT`, `DECIMAL`, etc.), primary key constraints, `ALTER TABLE` operations, and full responsiveness across mobile, tablet, and PC.
+
+<img src="/image.png"></img>
 
 ---
 
